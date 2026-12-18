@@ -4,6 +4,34 @@ entries:
   - annotations:
       artifacthub.io/license: GPL-3.0
     apiVersion: v2
+    appVersion: 2026.12.2
+    created: "2026-12-18T03:20:08.271295167Z"
+    description: Cloudflare Tunnel connector (cloudflared) with Prometheus metrics
+      and a Grafana dashboard.
+    digest: 506139be7bea203e422510e4f340cae8e6ade5d44d059e1fa971edbdfcba3f21
+    home: https://github.com/cloudflare/cloudflared
+    icon: https://www.cloudflare.com/favicon.ico
+    keywords:
+    - cloudflare
+    - cloudflared
+    - tunnel
+    - argo-tunnel
+    - reverse-proxy
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: pgauthier@nihilisme.ca
+      name: laghoule
+      url: https://github.com/laghoule
+    name: cloudflared
+    sources:
+    - https://github.com/cloudflare/cloudflared
+    type: application
+    urls:
+    - https://github.com/laghoule/cloudflared/releases/download/cloudflared-0.1.9/cloudflared-0.1.9.tgz
+    version: 0.1.9
+  - annotations:
+      artifacthub.io/license: GPL-3.0
+    apiVersion: v2
     appVersion: 2026.12.1
     created: "2026-12-17T02:08:15.562159693Z"
     description: Cloudflare Tunnel connector (cloudflared) with Prometheus metrics
@@ -253,4 +281,4 @@ entries:
     urls:
     - https://github.com/laghoule/cloudflared/releases/download/cloudflared-0.1.0/cloudflared-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T02:08:15.562177769Z"
+generated: "2026-12-18T03:20:08.271325391Z"
