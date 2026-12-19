@@ -9,16 +9,38 @@ on:
       - "artifacthub-repo.yml"
   workflow_dispatch: {}
 
+# Serialize releases: chart-releaser and the Artifact Hub step below both push
+# to `gh-pages`, so two concurrent runs would race. Queue instead of cancel,
+# so a run is never interrupted mid-push.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+# Default for every job in this workflow. The `release` job below raises this to
+# `contents: write`, which is all it needs.
+permissions:
+  contents: read
+
 jobs:
   release:
-    permissions:
-      contents: write
+    name: Release charts
     runs-on: ubuntu-latest
+    permissions:
+      # chart-releaser creates the release/tag and pushes the chart index to
+      # `gh-pages`; the last step pushes `artifacthub-repo.yml` there too.
+      # Everything else in this repository stays read-only (the repository-wide
+      # default can remain "Read repository contents").
+      contents: write # push the chart index and the Artifact Hub metadata
     steps:
+      # Third-party actions are pinned to a full commit SHA; Dependabot keeps
+      # the trailing version comment in sync (see .github/dependabot.yml).
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # `persist-credentials` stays at its default (true) on purpose: the
+          # "Publish artifacthub-repo.yml to gh-pages" step pushes with the
+          # credentials that checkout stores.
 
       - name: Configure Git
         run: |
@@ -26,12 +48,12 @@ jobs:
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
 
       - name: Install Helm
-        uses: azure/setup-helm@v5
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
           version: v4.3.1
 
       - name: Run chart-releaser
-        uses: helm/chart-releaser-action@v1.9.0
+        uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
         with:
           skip_existing: true
         env:
